@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-contexto="foco">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro of Kauan's daily life</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background-size: cover;
+      background-position: center;
+      transition: background-image 0.4s ease-in-out;
+    }
+
+    .app__card-button.active {
+      border-bottom: 3px solid #fff;
+      opacity: 1;
+    }
+
+    .logo {
+      width: 100px;
+      height: auto;
+      transition: opacity 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <img id="logo" src="fundo1.png" alt="Logo" class="logo" />
+      <h1>Kauan's daily life</h1>
+    </header>
+
+    <section class="app__card">
+      <div class="app__tabs">
+        <button class="app__card-button app__card-button--foco active" data-contexto="foco">
+          Foco
+        </button>
+        <button class="app__card-button app__card-button--curto" data-contexto="descanso-curto">
+          Descanso curto
+        </button>
+        <button class="app__card-button app__card-button--longo" data-contexto="descanso-longo">
+          Descanso longo
+        </button>
+      </div>
+
+      <div id="timer" class="timer">25:00</div>
+
+      <div class="controls">
+        <button id="start-pause" class="primary">
+          <img id="start-pause-icon" src="botao1.jpg" alt="Começar/Pausar" />
+          <span>Começar</span>
+        </button>
+
+        <button id="reset" class="ghost">
+          <img src="botaoreset.jpg" alt="Reiniciar" />
+          <span>Reiniciar</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const botoes = document.querySelectorAll('.app__card-button');
+    const body = document.body;
+    const logo = document.getElementById('logo');
+
+    const imagens = {
+      foco: 'fundo1.png',
+      'descanso-curto': 'fundo2.png',
+      'descanso-longo': 'fundo3.png'
+    };
+
+    botoes.forEach((botao) => {
+      botao.addEventListener('click', () => {
+        botoes.forEach(b => b.classList.remove('active'));
+
+        const contexto = botao.dataset.contexto;
+        botao.classList.add('active');
+
+        // Troca o fundo
+        body.style.backgroundImage = `url(${imagens[contexto]})`;
+
+        // Troca a logo com transição suave
+        logo.style.opacity = 0;
+        setTimeout(() => {
+          logo.src = imagens[contexto];
+          logo.style.opacity = 1;
+        }, 200);
+      });
+    });
+
+    // imagem inicial
+    body.style.backgroundImage = `url(${imagens.foco})`;
+    logo.src = imagens.foco;
+  </script>
+</body>
+</html>
